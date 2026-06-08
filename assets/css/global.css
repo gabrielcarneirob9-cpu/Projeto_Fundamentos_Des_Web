@@ -1,0 +1,300 @@
+/* ══════════════════════════════════════════════════
+   global.css — Estilos compartilhados por todas as páginas
+   DarkPlay · Meu Espaço Favorito
+   ══════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Raleway:wght@400;600;700&display=swap');
+
+/* ── Variáveis ── */
+:root {
+  --bg:       #0a0a0f;
+  --surface:  #111118;
+  --card:     #16161f;
+  --border:   #2a1a2e;
+  --accent:   #b01c2e;
+  --accent2:  #e84560;
+  --muted:    #ffffff;
+  --text:     #ffffff;
+  --heading:  #ffffff;
+  --red-glow: 0 0 20px rgba(176,28,46,.45);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── Ruído de fundo ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: .4;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+/* ══════════════════════════════════════════════════
+   HEADER / NAV
+   ══════════════════════════════════════════════════ */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10,10,15,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 24px;
+}
+
+.logo {
+  font-family: 'Creepster', cursive;
+  font-size: 1.7rem;
+  color: var(--accent2);
+  letter-spacing: 2px;
+  text-shadow: var(--red-glow);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo svg {
+  width: 1.9rem; height: 1.9rem;
+  color: var(--accent2);
+  filter: drop-shadow(0 0 12px rgba(232,69,96,.35));
+}
+
+.nav-links {
+  list-style: none;
+  display: flex; gap: 32px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color .25s;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-links a::after {
+  content: '';
+  display: block;
+  width: 0; height: 2px;
+  background: var(--accent2);
+  transition: width .25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible,
+.nav-links a.active {
+  color: var(--accent2);
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* ── Hambúrguer (mobile) ── */
+.nav-toggle {
+  display: none;
+  width: 44px; height: 44px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: background .25s, border-color .25s;
+}
+
+.nav-toggle:hover {
+  background: rgba(232,69,96,.12);
+  border-color: rgba(232,69,96,.3);
+}
+
+.nav-toggle span {
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--text);
+  border-radius: 999px;
+  transition: transform .3s ease, opacity .25s ease;
+}
+
+.nav-toggle span + span { margin-top: 5px; }
+
+.nav-toggle.nav-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.nav-open span:nth-child(2) { opacity: 0; }
+.nav-toggle.nav-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Seções — compartilhadas ── */
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 100px 24px;
+}
+
+.section-label {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-family: 'Creepster', cursive;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--heading);
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+h3 {
+  font-family: 'Creepster', cursive;
+  font-size: 1.4rem;
+  color: var(--accent2);
+  letter-spacing: 1px;
+  margin: 28px 0 10px;
+}
+
+.divider {
+  width: 48px; height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin-bottom: 36px;
+}
+
+/* ── Botões compartilhados ── */
+.btn {
+  display: inline-block;
+  padding: 14px 36px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-size: .85rem;
+  text-decoration: none;
+  border-radius: 3px;
+  border: none; cursor: pointer;
+  transition: background .25s, box-shadow .25s, transform .2s;
+  box-shadow: var(--red-glow);
+}
+
+.btn:hover {
+  background: var(--accent2);
+  transform: translateY(-2px);
+  box-shadow: 0 0 32px rgba(232,69,96,.6);
+}
+
+.btn-outline {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 1px solid var(--accent);
+  color: var(--accent2);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 3px;
+  cursor: pointer;
+  background: transparent;
+  transition: background .25s, color .25s;
+  align-self: flex-start;
+}
+
+.btn-outline:hover { background: var(--accent); color: #fff; }
+
+/* ── Scroll reveal ── */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(42px);
+  visibility: hidden;
+  transition: opacity 1.1s cubic-bezier(.22,.8,.35,1),
+              transform 1.1s cubic-bezier(.22,.8,.35,1),
+              visibility 1.1s ease;
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+/* ── Footer ── */
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 36px 24px;
+  color: var(--muted);
+  font-size: .82rem;
+  letter-spacing: .5px;
+}
+
+footer span { color: var(--accent2); }
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE — compartilhado
+   ══════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  nav { gap: 16px; }
+
+  .nav-toggle { display: inline-flex; }
+
+  .nav-links {
+    position: fixed;
+    inset: 76px 0 0 0;
+    background: rgba(10,10,15,.96);
+    backdrop-filter: blur(16px);
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 20px;
+    margin: 0;
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .35s ease, opacity .35s ease;
+    z-index: 95;
+  }
+
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-links li { width: 100%; text-align: center; }
+  .nav-links a  { font-size: 1rem; }
+}
+
+@media (max-width: 700px) {
+  .logo { font-size: 1.3rem; }
+}

@@ -1,0 +1,526 @@
+/* =================== CONTRATO.CSS ===================
+   Estilos exclusivos da página de contrato / ficha H.C.R.
+   Depende de: global.css
+======================================================= */
+
+/* ── Variáveis locais do contrato ── */
+/* Papel: bege muito claro, quase branco envelhecido     */
+/* Tinta: marrom-preto escuro, como impressão tipográfica antiga */
+:root {
+  --paper:      #f0e8d0;   /* bege claro envelhecido                */
+  --ink:        #1c1208;   /* marrom-preto escuro — impressão velha  */
+  --ink-faded:  #3a2a10;   /* marrom médio — texto secundário        */
+  --blood:      #7a0000;
+  --blood-mid:  #9b0000;
+  --blood-bright: #cc2200;
+}
+
+/* =================== PAGE BODY =================== */
+.page-body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 50px 20px 80px;
+  background: transparent;
+}
+
+/* =================== PAPER =================== */
+.paper-wrap { position:relative; width:100%; max-width:800px; }
+
+.paper {
+  background: var(--paper);
+  background-image:
+    /* linhas de caderno sutis */
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 27px,
+      rgba(80,55,10,0.06) 27px,
+      rgba(80,55,10,0.06) 28px
+    ),
+    /* gradiente de papel envelhecido — mais claro no centro, ligeiramente amarelado nas bordas */
+    linear-gradient(
+      150deg,
+      #e8dab8 0%,
+      #f0e8d0 20%,
+      #f4edd8 50%,
+      #ede0c0 80%,
+      #e4d5aa 100%
+    );
+  border-radius: 1px;
+  padding: 52px 64px 48px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px #b0a070,
+    5px 5px 30px rgba(0,0,0,0.7),
+    10px 10px 60px rgba(0,0,0,0.4),
+    -3px -3px 15px rgba(0,0,0,0.25);
+}
+
+/* Paper crease */
+.paper::after {
+  content:'';
+  position:absolute; top:0; left:42%; right:0; bottom:0;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,0.025), transparent);
+  pointer-events:none;
+}
+
+/* =================== BLOOD STAINS =================== */
+.bst { position:absolute; pointer-events:none; z-index:10; }
+
+.bst-1 {
+  top:-18px; right:40px;
+  width:220px; height:180px;
+  background: radial-gradient(ellipse at 55% 35%, rgba(100,0,0,0.9) 0%, rgba(70,0,0,0.65) 45%, transparent 70%);
+  transform: rotate(-12deg);
+  filter: blur(1.2px);
+}
+.bst-1::after {
+  content:''; position:absolute;
+  top:80px; left:95px; width:9px; height:80px;
+  background: linear-gradient(180deg, rgba(90,0,0,0.75), transparent);
+  border-radius:0 0 6px 6px; transform:rotate(8deg);
+}
+
+.bst-2 {
+  top:240px; left:-25px;
+  width:110px; height:220px;
+  background: radial-gradient(ellipse at 45% 50%, rgba(95,0,0,0.78) 0%, rgba(60,0,0,0.4) 55%, transparent 72%);
+  transform: rotate(4deg); filter:blur(1.8px);
+}
+
+.bst-3 {
+  top:350px; right:-20px;
+  width:100px; height:150px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(90,0,0,0.72) 0%, transparent 65%);
+  filter:blur(1.2px);
+}
+
+.bst-4 {
+  bottom:100px; left:40px;
+  width:260px; height:28px;
+  background: linear-gradient(90deg, transparent, rgba(85,0,0,0.55), rgba(70,0,0,0.35), transparent);
+  transform: rotate(-1.5deg) skewX(-8deg); filter:blur(2px);
+}
+
+/* HCR info censors */
+.blood-censor {
+  display:inline-block; position:relative;
+}
+.blood-censor::after {
+  content:'';
+  position:absolute;
+  top:-3px; left:-4px; right:-4px; bottom:-3px;
+  background: rgba(85,0,0,0.92);
+  border-radius:2px;
+  z-index:8;
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+/* =================== STAMPS =================== */
+.stamp {
+  position:absolute;
+  border-radius:3px;
+  font-family:'Special Elite',cursive;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  pointer-events:none;
+  z-index:20;
+}
+.stamp-conf {
+  top:50px; right:52px;
+  border:3px solid rgba(130,20,20,0.65);
+  color:rgba(130,20,20,0.65);
+  padding:5px 12px; font-size:13px;
+  transform:rotate(11deg); opacity:0.7;
+}
+.stamp-aprov {
+  bottom:180px; right:52px;
+  border:2px solid rgba(20,40,110,0.5);
+  color:rgba(20,40,110,0.5);
+  padding:4px 10px; font-size:9px;
+  transform:rotate(-7deg); opacity:0.55;
+  line-height:1.6; text-align:center;
+}
+.stamp-urg {
+  top:195px; left:28px;
+  border:4px solid rgba(110,10,10,0.45);
+  color:rgba(110,10,10,0.45);
+  padding:8px 14px; font-size:15px;
+  letter-spacing:4px;
+  transform:rotate(-4deg);
+  border-radius:50%; opacity:0.5;
+}
+
+/* =================== HEADER =================== */
+.hdr {
+  display:flex; align-items:flex-start;
+  justify-content:space-between;
+  margin-bottom:28px;
+  position:relative; z-index:2;
+}
+
+.logo-block { display:flex; flex-direction:column; }
+.logo-sigla {
+  font-family:'Special Elite',cursive;
+  font-size:54px; color:var(--ink);
+  letter-spacing:14px; line-height:1;
+  text-shadow:1px 1px 0 rgba(0,0,0,0.18);
+}
+.logo-name {
+  font-size:9px; color:var(--ink-faded);
+  letter-spacing:2.5px; text-transform:uppercase;
+  margin-top:4px; padding-left:4px;
+}
+.logo-sub {
+  font-size:7.5px; color:var(--ink-faded);
+  letter-spacing:1.5px; margin-top:2px; padding-left:4px;
+}
+.logo-line { width:100%; height:2px; background:var(--ink); margin-top:7px; }
+
+.hdr-right {
+  text-align:right;
+  font-size:9.5px; color:var(--ink-faded); line-height:1.9;
+}
+.doc-num {
+  font-family:'Special Elite',cursive;
+  font-size:15px; color:var(--ink);
+}
+
+/* =================== TITLE =================== */
+.form-title { text-align:center; margin-bottom:10px; position:relative; z-index:2; }
+.form-title h1 {
+  font-family:'Special Elite',cursive;
+  font-size:19px; color:var(--ink);
+  letter-spacing:5px; text-transform:uppercase;
+}
+.form-title .sub {
+  font-size:9px; color:var(--ink-faded);
+  letter-spacing:2px; text-transform:uppercase; margin-top:5px;
+}
+
+hr.div { border:none; border-top:1px solid rgba(28,18,8,0.25); margin:10px 0; }
+hr.div.thick { border-top:2px solid rgba(28,18,8,0.55); }
+
+.intro-text {
+  font-size:9px; color:var(--ink-faded);
+  text-align:center; letter-spacing:1px;
+  margin-bottom:22px; position:relative; z-index:2;
+  line-height:1.7;
+}
+
+/* =================== SECTIONS =================== */
+.sec { position:relative; z-index:2; margin-bottom:22px; }
+.sec-title {
+  font-family:'Special Elite',cursive;
+  font-size:10px; letter-spacing:3px;
+  text-transform:uppercase; color:var(--ink-faded);
+  margin-bottom:14px; padding-bottom:4px;
+  border-bottom:1px solid rgba(28,18,8,0.18);
+}
+
+.f-row { display:flex; gap:22px; margin-bottom:18px; align-items:flex-end; flex-wrap:wrap; }
+.f-grp { display:flex; flex-direction:column; flex:1; min-width:140px; position:relative; }
+.f-grp.full { flex:2; }
+.f-grp.narrow { flex:0 0 150px; }
+
+label {
+  font-family:'Courier Prime',monospace;
+  font-size:8.5px; letter-spacing:2px;
+  text-transform:uppercase; color:var(--ink-faded); margin-bottom:4px;
+}
+label .req { color:var(--blood-mid); margin-left:2px; }
+
+input[type="text"], input[type="date"] {
+  background:transparent; border:none;
+  border-bottom:1px solid var(--ink);
+  padding:4px 2px 6px;
+  font-family:'Special Elite',cursive; font-size:15px;
+  color:var(--ink); outline:none; width:100%;
+  transition:border-color 0.2s;
+  caret-color:var(--blood-mid);
+}
+input[type="text"]:focus, input[type="date"]:focus {
+  border-bottom:1.5px solid var(--blood-mid);
+  background:rgba(120,0,0,0.03);
+}
+input::placeholder { color:rgba(58,42,16,0.3); font-size:12px; }
+input[type="date"]::-webkit-calendar-picker-indicator { opacity:0.35; cursor:pointer; }
+
+.f-grp.has-error input { border-bottom-color:var(--blood-bright); }
+.f-err {
+  font-size:7.5px; color:var(--blood-bright);
+  letter-spacing:1px; margin-top:3px; min-height:11px;
+  font-family:'Courier Prime',monospace;
+}
+
+/* =================== CPF =================== */
+.cpf-wrap { position:relative; }
+#cpf-hidden { position:absolute; opacity:0; pointer-events:none; width:1px; }
+.cpf-vis {
+  background:transparent;
+  border-bottom:1px solid var(--ink);
+  padding:4px 2px 6px;
+  font-family:'Special Elite',cursive; font-size:15px;
+  color:var(--ink); min-height:30px;
+  display:flex; align-items:center; gap:1px;
+  cursor:text; letter-spacing:2px;
+  transition:border-color 0.2s;
+}
+.cpf-wrap:focus-within .cpf-vis { border-bottom:1.5px solid var(--blood-mid); }
+.cpf-d { display:inline-block; min-width:11px; text-align:center; }
+.cpf-d.hidden-d {
+  background:var(--blood); color:transparent;
+  border-radius:1px; height:17px;
+  display:inline-flex; align-items:center; min-width:13px;
+}
+.cpf-sep { opacity:0.45; min-width:7px; display:inline-block; text-align:center; }
+.cpf-ph { opacity:0.2; }
+.cpf-cur {
+  display:inline-block; width:2px; height:17px;
+  background:var(--blood-mid); animation:blink 1s infinite; vertical-align:middle;
+}
+@keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+
+/* =================== CHECKBOX =================== */
+.cb-row { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.cb-box {
+  width:16px; height:16px;
+  border:1.5px solid var(--ink); cursor:pointer;
+  position:relative; flex-shrink:0; background:transparent;
+}
+.cb-box.on::after {
+  content:'✗'; position:absolute;
+  top:-5px; left:-1px;
+  font-size:20px; color:var(--ink);
+  font-family:'Special Elite',cursive;
+}
+.cb-lbl {
+  font-size:9.5px; letter-spacing:1.5px;
+  text-transform:uppercase; color:var(--ink-faded); cursor:pointer;
+}
+
+#resp-sec { display:none; margin-top:4px; }
+
+/* =================== FINE PRINT =================== */
+.fine {
+  font-size:8px; color:var(--ink-faded);
+  line-height:1.9; margin-top:18px;
+  position:relative; z-index:2;
+}
+
+/* =================== SIGNATURE =================== */
+.sig-area {
+  margin-top:32px; position:relative; z-index:2;
+  display:flex; gap:44px; align-items:flex-end;
+}
+.sig-block { flex:1; }
+.sig-lbl { font-size:8.5px; letter-spacing:2px; text-transform:uppercase; color:var(--ink-faded); margin-bottom:44px; }
+.sig-line { border-top:1px solid var(--ink); padding-top:5px; font-size:7.5px; color:var(--ink-faded); letter-spacing:1.5px; }
+
+.val-msg {
+  font-size:8.5px; color:var(--blood-bright);
+  letter-spacing:1px; text-align:center;
+  margin-top:8px; min-height:13px;
+  font-family:'Courier Prime',monospace;
+}
+
+.sign-btn {
+  display:block; margin:10px auto 0;
+  background:transparent;
+  border:1.5px solid var(--ink);
+  color:var(--ink);
+  font-family:'Special Elite',cursive;
+  font-size:11px; letter-spacing:3px;
+  text-transform:uppercase; padding:11px 28px;
+  cursor:pointer; transition:all 0.3s; position:relative; z-index:2;
+}
+.sign-btn:hover:not(:disabled) {
+  background:var(--ink); color:var(--paper);
+  box-shadow:3px 3px 0 var(--blood-mid);
+}
+.sign-btn:disabled { opacity:0.3; cursor:not-allowed; }
+
+.form-footer {
+  margin-top:32px;
+  display:flex; justify-content:space-between;
+  font-size:7.5px; color:var(--ink-faded);
+  letter-spacing:1px; opacity:0.55;
+  position:relative; z-index:2;
+}
+
+/* =================== SIGN MODAL =================== */
+#sig-modal {
+  display:none; position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background:rgba(0,0,0,0.88); z-index:950;
+  align-items:center; justify-content:center;
+}
+.sig-modal-box {
+  background:var(--paper); padding:42px;
+  max-width:480px; width:90%; text-align:center;
+  box-shadow:0 0 50px rgba(100,0,0,0.5);
+}
+.sig-modal-title {
+  font-family:'Special Elite',cursive; font-size:13px;
+  letter-spacing:3px; color:var(--ink);
+  margin-bottom:18px; text-transform:uppercase;
+}
+.sig-modal-sub {
+  font-size:10px; color:var(--ink-faded);
+  margin-bottom:20px; line-height:1.6;
+  font-family:'Courier Prime',monospace;
+}
+#sig-canvas {
+  display:block; margin:0 auto 22px;
+  border-bottom:1px solid var(--ink);
+  background:transparent;
+}
+.sig-modal-btns { display:flex; gap:18px; justify-content:center; }
+.btn-cancel {
+  background:transparent; border:1px solid rgba(58,42,16,0.4);
+  color:var(--ink-faded); font-family:'Special Elite',cursive;
+  font-size:9px; letter-spacing:2px; padding:9px 22px;
+  cursor:pointer; text-transform:uppercase;
+  transition: all 0.2s;
+}
+.btn-cancel:hover { border-color: var(--ink-faded); }
+.btn-confirm {
+  background:var(--ink); border:1px solid var(--ink);
+  color:var(--paper); font-family:'Special Elite',cursive;
+  font-size:9px; letter-spacing:2px; padding:9px 22px;
+  cursor:pointer; text-transform:uppercase;
+  transition: all 0.2s;
+}
+.btn-confirm:hover { background: var(--blood); border-color: var(--blood); }
+
+/* =================== HORROR OVERLAY =================== */
+#horror-wrap {
+  display:none; position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  z-index:1000; overflow:hidden;
+  background:#05000a;
+}
+
+#horror-wrap::before {
+  content:''; position:absolute;
+  top:0;left:0;right:0;bottom:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.12) 3px,rgba(0,0,0,0.12) 4px);
+  pointer-events:none; z-index:80;
+}
+
+#h-scene {
+  position:absolute; top:0;left:0;right:0;bottom:0;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+}
+
+#dc {
+  image-rendering:pixelated; image-rendering:crisp-edges;
+  position:relative; z-index:10;
+  margin-bottom:26px;
+  filter:drop-shadow(0 0 18px rgba(130,0,0,0.45));
+  transition:transform 1.8s cubic-bezier(.22,.61,.36,1), opacity 1.8s;
+}
+
+#bubble {
+  display:none;
+  position:relative; z-index:10;
+  max-width:580px; width:90%;
+  background:rgba(4,0,8,0.93);
+  border:2px solid #3a0000;
+  padding:22px 30px;
+  font-family:'Courier Prime',monospace;
+  font-size:16px; color:#bb3333;
+  line-height:1.9; text-shadow:0 0 8px rgba(180,0,0,0.4);
+  box-shadow:0 0 40px rgba(80,0,0,0.3), inset 0 0 25px rgba(0,0,0,0.5);
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+#bubble, #typed {
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+#bubble::before {
+  content:''; position:absolute;
+  top:-14px; left:50%; transform:translateX(-50%);
+  border:7px solid transparent;
+  border-bottom-color:#3a0000;
+}
+#typed { min-height:60px; }
+#tcur {
+  display:inline-block; width:8px; height:14px;
+  background:#bb3333; animation:blink .7s infinite;
+  vertical-align:middle; margin-left:2px;
+}
+
+.crt {
+  position:absolute; z-index:30;
+  image-rendering:pixelated; image-rendering:crisp-edges;
+  opacity:0;
+  filter:drop-shadow(0 0 12px rgba(150,0,0,0.6));
+  transition:opacity 1.2s ease, transform 1.2s ease;
+}
+#crt-tl { top:-80px; left:-80px; }
+#crt-tr { top:-80px; right:-80px; transform:scaleX(-1); }
+#crt-bl { bottom:-80px; left:-80px; transform:scaleY(-1); }
+#crt-br { bottom:-80px; right:-80px; transform:scale(-1,-1); }
+
+#vignette {
+  position:absolute; top:0;left:0;right:0;bottom:0;
+  z-index:60; pointer-events:none;
+  background:radial-gradient(ellipse at center, transparent 100%, #000 100%);
+  opacity:0;
+}
+
+/* =================== BLOOD MESSAGE SCREEN =================== */
+#msg-screen {
+  display:none; position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background:#000; z-index:2000;
+  align-items:center; justify-content:center;
+}
+#blood-msg {
+  font-family:'Creepster',cursive;
+  font-size:clamp(44px,9vw,100px);
+  line-height:1.2; text-align:center;
+  padding:0 24px;
+  color:#aa0000;
+  text-shadow:
+    3px 3px 0 #550000,
+    -1px -1px 0 #330000,
+    0 0 30px rgba(180,0,0,0.5),
+    0 0 60px rgba(120,0,0,0.3);
+  background: linear-gradient(180deg, #cc1100, #880000, #550000);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+  filter:url(#blood-filter);
+  opacity:0;
+  transition:opacity 1.2s ease;
+  letter-spacing:6px;
+}
+
+.svg-filters { position:absolute; width:0; height:0; }
+
+/* =================== BLOOD DRIP SCREEN =================== */
+#drip-screen {
+  display:none; position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  z-index:3000; pointer-events:none;
+  background:#000;
+}
+#drip-canvas { width:100%; height:100%; }
+
+/* =================== FINAL RED SCREEN =================== */
+#final-red {
+  display:none; position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background:#5a0000; z-index:4000;
+}
+
+@keyframes fadeInChar { from{opacity:0} to{opacity:1} }

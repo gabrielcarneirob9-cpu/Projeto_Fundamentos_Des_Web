@@ -1,0 +1,70 @@
+/* ══════════════════════════════════════════════════
+   jogos.css — Estilos exclusivos da página de jogos
+   Depende de: global.css
+   ══════════════════════════════════════════════════ */
+
+/* ── Cabeçalho da página ── */
+.page-hero {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 60px 24px 0;
+  text-align: center;
+}
+
+.page-hero .section-inner {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+/* ── Grid de cards ── */
+#cards { border-top: 1px solid var(--border); }
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+  display: flex; flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: var(--red-glow);
+}
+
+.card-badge {
+  display: inline-block;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: var(--accent);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 2px;
+  margin-bottom: 12px;
+}
+
+.card-body { padding: 28px; flex: 1; display: flex; flex-direction: column; }
+
+.card-body h3 {
+  font-family: 'Creepster', cursive;
+  font-size: 1.5rem;
+  color: var(--heading);
+  margin: 0 0 12px;
+}
+
+.card-body p { color: var(--muted); font-size: .95rem; flex: 1; margin-bottom: 24px; }
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .cards-grid { grid-template-columns: 1fr; }
+}

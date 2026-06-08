@@ -1,0 +1,78 @@
+/* ══════════════════════════════════════════════════
+   galeria.css — Estilos exclusivos da página de galeria
+   Depende de: global.css
+   ══════════════════════════════════════════════════ */
+
+/* ── Galeria em colunas tipo Pinterest ── */
+#galeria { border-top: 1px solid var(--border); }
+
+.gallery-grid {
+  column-count: 3;
+  column-gap: 16px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: auto;
+  display: inline-block;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  filter: grayscale(30%) brightness(.85);
+  transition: filter .35s ease, transform .35s ease, box-shadow .35s ease;
+  cursor: pointer;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.gallery-grid img:hover {
+  filter: grayscale(0%) brightness(1);
+  transform: scale(1.03);
+  box-shadow: var(--red-glow);
+  z-index: 2;
+  position: relative;
+}
+
+/* ── Lightbox ── */
+.lightbox {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.92);
+  z-index: 9000;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+}
+
+.lightbox.open { display: flex; }
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 88vh;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  box-shadow: 0 0 60px rgba(176,28,46,.3);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 24px; right: 30px;
+  font-size: 2.2rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .2s;
+  line-height: 1;
+  background: none; border: none;
+}
+
+.lightbox-close:hover { color: var(--accent2); }
+
+/* ── Responsive ── */
+@media (max-width: 1000px) {
+  .gallery-grid { column-count: 2; }
+}
+
+@media (max-width: 700px) {
+  .gallery-grid { column-count: 1; }
+}

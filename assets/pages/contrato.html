@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contrato — Meu Espaço Favorito</title>
+
+  <!-- Estilos globais (navbar, reset, variáveis) -->
+  <link rel="stylesheet" href="../css/global.css">
+
+  <!-- Estilos exclusivos desta página -->
+  <link rel="stylesheet" href="../css/contrato.css">
+</head>
+<body>
+
+<!-- SVG Filters for blood text -->
+<svg class="svg-filters">
+  <defs>
+    <filter id="blood-filter" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- ══════════════════════════ HEADER / NAV ══════════════════════════ -->
+<header>
+  <nav>
+    <a href="../../index.html" class="logo">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 2C7.6 2 4 5.6 4 10c0 3.2 1.9 6 4.7 7.3L8 22l4-2 4 2-1.7-4.7C18.1 16 20 13.2 20 10c0-4.4-3.6-8-8-8zm0 2c3.3 0 6 2.7 6 6 0 2.4-1.4 4.5-3.4 5.4l-.6.3-.6-.3C11.4 14.5 10 12.4 10 10c0-3.3 2.7-6 6-6zm-1 4h2v4h-2V8zm0 6h2v2h-2v-2z" fill="currentColor"/>
+      </svg>
+      DarkPlay
+    </a>
+    <button class="nav-toggle" aria-label="Abrir navegação" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="../../index.html">Início</a></li>
+      <li><a href="../../index.html#sobre">Sobre</a></li>
+      <li><a href="jogos.html">Jogos</a></li>
+      <li><a href="galeria.html">Galeria</a></li>
+      <li><a href="contrato.html">Contrato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- =================== PAGE BODY =================== -->
+<div class="page-body">
+<div class="paper-wrap">
+<div class="paper">
+
+  <!-- Blood stains -->
+  <div class="bst bst-1"></div>
+  <div class="bst bst-2"></div>
+  <div class="bst bst-3"></div>
+  <div class="bst bst-4"></div>
+
+  <!-- Stamps -->
+  <div class="stamp stamp-conf">Confidencial</div>
+  <div class="stamp stamp-aprov">Aprovado<br>Para Admissão<br><span style="font-size:7px;">Nº 00312-C</span></div>
+  <div class="stamp stamp-urg">Urgente</div>
+
+  <!-- Header -->
+  <div class="hdr">
+    <div class="logo-block">
+      <div class="logo-sigla">H.C.R.</div>
+      <div class="logo-name">Hospital de Contenção e Reabilitação</div>
+      <div class="logo-sub">
+        Fundado em <span class="blood-censor">1███</span> &nbsp;·&nbsp;
+        Alvará <span class="blood-censor">███████████</span>
+      </div>
+      <div class="logo-line"></div>
+    </div>
+    <div class="hdr-right">
+      <div class="doc-num">DOC-HCR/ADM-0█19</div>
+      <div>Ficha Nº <span class="blood-censor">████</span></div>
+      <div style="margin-top:8px;">Setor: <span class="blood-censor">████████</span></div>
+      <div>Nível Restrição: <span class="blood-censor">██</span></div>
+    </div>
+  </div>
+
+  <hr class="div thick">
+
+  <div class="form-title">
+    <h1>Ficha de Admissão — Paciente</h1>
+    <div class="sub">
+      Protocolo de Internação Voluntária &nbsp;·&nbsp;
+      Setor <span class="blood-censor">███</span> &nbsp;·&nbsp;
+      Duração: <span class="blood-censor">Indeterminada</span>
+    </div>
+  </div>
+  <hr class="div">
+
+  <div class="intro-text">
+    Preencha todos os campos com letra clara. Informações falsas <span class="blood-censor">resultam em internação compulsória sem prazo de saída</span>.<br>
+    Ao assinar, o paciente declara estar ciente de <span class="blood-censor">todos os procedimentos realizados sem anestesia no Setor █</span> e renuncia ao direito de <span class="blood-censor">contato externo pelo período inicial de 180 dias</span>.
+  </div>
+
+  <!-- SECTION I: Identificação -->
+  <div class="sec">
+    <div class="sec-title">I. Identificação do Paciente</div>
+
+    <div class="f-row">
+      <div class="f-grp full" id="fg-nome">
+        <label>Nome e Sobrenome <span class="req">*</span></label>
+        <input type="text" id="nome" placeholder="como consta no documento oficial" autocomplete="off">
+        <div class="f-err" id="err-nome"></div>
+      </div>
+    </div>
+
+    <div class="f-row">
+      <div class="f-grp narrow" id="fg-nasc">
+        <label>Data de Nascimento <span class="req">*</span></label>
+        <input type="date" id="nasc">
+        <div class="f-err" id="err-nasc"></div>
+      </div>
+      <div class="f-grp full" id="fg-cpf">
+        <label>CPF <span class="req">*</span></label>
+        <div class="cpf-wrap" id="cpf-wrap" tabindex="0">
+          <input type="tel" id="cpf-hidden" maxlength="11" inputmode="numeric" autocomplete="off">
+          <div class="cpf-vis" id="cpf-vis">
+            <span id="cpf-chars"></span>
+            <span class="cpf-cur" id="cpf-cur" style="display:none;"></span>
+          </div>
+        </div>
+        <div class="f-err" id="err-cpf"></div>
+      </div>
+    </div>
+
+    <div class="f-row">
+      <div class="f-grp full" id="fg-end">
+        <label>Endereço Completo <span class="req">*</span></label>
+        <input type="text" id="end" placeholder="rua, número, bairro, cidade, estado" autocomplete="off">
+        <div class="f-err" id="err-end"></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <!-- SECTION II: Responsável -->
+  <div class="sec">
+    <div class="sec-title">
+      II. Responsável Legal
+      <span style="font-size:7.5px;text-transform:none;letter-spacing:0;font-family:'Courier Prime',monospace;">
+        (obrigatório se o paciente for menor de idade)
+      </span>
+    </div>
+
+    <div class="cb-row">
+      <div class="cb-box" id="cb-menor"></div>
+      <span class="cb-lbl" id="cb-lbl">Paciente é menor de idade</span>
+    </div>
+
+    <div id="resp-sec">
+      <div class="f-row">
+        <div class="f-grp full" id="fg-resp">
+          <label>Nome e Sobrenome do Responsável <span class="req">*</span></label>
+          <input type="text" id="resp" placeholder="nome completo do responsável legal" autocomplete="off">
+          <div class="f-err" id="err-resp"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <!-- Fine print with blood censorship -->
+  <div class="fine">
+    O H.C.R. reserva-se o direito de <span class="blood-censor">aplicar tratamentos experimentais não aprovados pela ANVISA sem consentimento adicional</span> durante o período de internação.
+    A alta médica fica condicionada à aprovação <span class="blood-censor">unânime do Conselho Secreto de Contenção, reunido apenas em anos bissextos</span>.
+    Familiares serão informados <span class="blood-censor">somente em caso de óbito, e apenas se localizado o corpo</span>.
+    O paciente autoriza o uso de sua <span class="blood-censor">imagem, dados biométricos e material genético para fins de pesquisa classificada</span> pelo prazo de <span class="blood-censor">99 anos, renovável post mortem</span>.
+    Dúvidas devem ser direcionadas ao ramal <span class="blood-censor">████</span> — operado <span class="blood-censor">somente entre 3h e 3h01 da manhã</span>.
+  </div>
+
+  <hr class="div" style="margin-top:20px;">
+
+  <!-- Signature -->
+  <div class="sig-area">
+    <div class="sig-block">
+      <div class="sig-lbl">Assinatura do Paciente ou Responsável</div>
+      <div class="sig-line">H.C.R. — Setor de Admissão e Contenção</div>
+    </div>
+    <div class="sig-block" style="flex:0 0 auto;">
+      <div class="sig-lbl">Local e Data</div>
+      <div class="sig-line" id="data-hoje"></div>
+    </div>
+  </div>
+
+  <div class="val-msg" id="val-msg"></div>
+  <button class="sign-btn" id="sign-btn" disabled onclick="abrirModal()">✦ Assinar e Confirmar Admissão ✦</button>
+
+  <div class="form-footer">
+    <div>H.C.R. · SETOR ADM · USO INTERNO</div>
+    <div>FORM-HCR-001-B · REV.██</div>
+    <div>NÃO RASURE · NÃO DOBRE</div>
+  </div>
+
+</div><!-- paper -->
+</div><!-- paper-wrap -->
+</div><!-- page-body -->
+
+<!-- =================== SIGN MODAL =================== -->
+<div id="sig-modal" style="display:none;">
+  <div class="sig-modal-box">
+    <div class="sig-modal-title">Confirmar Assinatura</div>
+    <div class="sig-modal-sub">
+      Ao assinar abaixo, você confirma sua admissão ao H.C.R.<br>
+      <strong>Esta ação não pode ser desfeita.</strong>
+    </div>
+    <canvas id="sig-canvas" width="380" height="80"></canvas>
+    <div class="sig-modal-btns">
+      <button class="btn-cancel" onclick="fecharModal()">Cancelar</button>
+      <button class="btn-confirm" onclick="confirmar()">✦ Assinar</button>
+    </div>
+  </div>
+</div>
+
+<!-- =================== HORROR OVERLAY =================== -->
+<div id="horror-wrap">
+  <div id="h-scene">
+    <!-- Creatures in corners -->
+    <canvas class="crt" id="crt-tl" width="160" height="200"></canvas>
+    <canvas class="crt" id="crt-tr" width="160" height="200"></canvas>
+    <canvas class="crt" id="crt-bl" width="160" height="200"></canvas>
+    <canvas class="crt" id="crt-br" width="160" height="200"></canvas>
+
+    <!-- Doctor -->
+    <canvas id="dc" width="192" height="240"></canvas>
+
+    <!-- Speech -->
+    <div id="bubble">
+      <div id="typed"></div>
+      <span id="tcur">▌</span>
+    </div>
+
+    <!-- Vignette for closing effect -->
+    <div id="vignette"></div>
+  </div>
+</div>
+
+<!-- Blood message screen -->
+<div id="msg-screen">
+  <div id="blood-msg">NOS VEMOS<br>EM BREVE...</div>
+</div>
+
+<!-- Drip canvas -->
+<div id="drip-screen">
+  <canvas id="drip-canvas"></canvas>
+</div>
+
+<!-- Final red screen -->
+<div id="final-red"></div>
+
+  <!-- Script global (navbar ativa) -->
+  <footer style="border-top:1px solid #2a1a2e;text-align:center;padding:36px 24px;color:#6b6b80;font-size:.82rem;background:#0a0a0f;">
+  <p>© 2026 <span style="color:#e84560;">DarkPlay</span> · Meu Espaço Favorito — Games de Terror</p>
+</footer>
+
+<script src="../js/global.js"></script>
+
+  <!-- Script exclusivo desta página -->
+  <script src="../js/contrato.js"></script>
+
+</body>
+</html>
